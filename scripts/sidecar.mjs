@@ -39,7 +39,7 @@ const server = createServer(async (request, response) => {
   response.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
   if (request.method === "OPTIONS") return end(response, 204, "");
 
-  if (url.pathname === "/health") return json(response, 200, { ok: true, project: "tldraw-codex-canvas", instanceId, pid: process.pid, port, canvasConnected: canvasSocket?.readyState === WebSocket.OPEN, codexPath: `/codex/${token}/ws` });
+  if (url.pathname === "/health") return json(response, 200, { ok: true, project: "tldraw-codex-canvas", instanceId, pid: process.pid, port, canvasConnected: canvasSocket?.readyState === WebSocket.OPEN });
   if (url.pathname === "/chat") {
     if (url.searchParams.get("token") !== token) return json(response, 401, { error: "Invalid pairing token" });
     try {
